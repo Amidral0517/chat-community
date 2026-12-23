@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171522">
+  <title>Хүрээ — LAN чат</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Чатын самбар">
+      <a class="brand" href="#" aria-label="Хүрээ чат">
+        <span class="brand-mark" aria-hidden="true">Х</span>
+        <span>Хүрээ<span class="brand-subtitle">LAN чат</span></span>
+      </a>
+
+      <div class="sidebar-section">
+        <p class="section-label">СУВГУУД</p>
+        <div class="channel active"><span class="channel-hash">#</span><span>ерөнхий</span></div>
+      </div>
+
+      <div class="sidebar-section members-section">
+        <div class="member-heading"><p class="section-label">ОНЛАЙН</p><span id="member-count" class="member-count">0</span></div>
+        <ul id="users" class="user-list" aria-live="polite"></ul>
+      </div>
+
+      <div id="profile-card" class="profile-card">
+        <span id="my-avatar" class="avatar avatar-self">Х</span>
+        <span class="profile-copy"><strong id="my-name">Зочин</strong><small><i class="online-dot"></i> Холбогдоогүй</small></span>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="channel-header">
+        <div class="channel-heading"><span class="header-hash">#</span><div><h1>ерөнхий</h1><p>Өөрийн сүлжээндээ ярилцаарай</p></div></div>
+        <div class="connection-state"><i id="connection-dot" class="state-dot"></i><span id="status">Нэрээ оруулаад нэгдээрэй</span></div>
+      </header>
+
+      <section id="welcome" class="welcome-card" aria-labelledby="welcome-title">
+        <div class="welcome-icon" aria-hidden="true">#</div>
+        <p class="eyebrow">ЕРӨНХИЙ СУВАГ</p>
+        <h2 id="welcome-title">Яриа эндээс эхэлнэ</h2>
+        <p class="welcome-copy">Хочоо оруулаад сүлжээнийхээ хүмүүстэй мэндлээрэй.</p>
+        <form id="join" class="join-form">
+          <label for="name">Таны хоч</label>
+          <div class="input-row"><input id="name" maxlength="20" placeholder="Жишээ нь, Номин" autocomplete="nickname" required><button type="submit">Нэгдэх <span aria-hidden="true">→</span></button></div>
+        </form>
+      </section>
+
+      <section id="chat" class="chat-area" hidden aria-label="Мессежүүд">
+        <ul id="log" class="message-list" aria-live="polite" aria-relevant="additions"></ul>
+        <form id="send" class="composer">
+          <label class="sr-only" for="text">Мессеж</label>
+          <input id="text" maxlength="500" placeholder="#ерөнхийд мессеж бичих" aria-label="Мессеж" autocomplete="off">
+          <button type="submit" aria-label="Мессеж илгээх"><span>Илгээх</span><span aria-hidden="true">↑</span></button>
+        </form>
+      </section>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
